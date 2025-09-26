@@ -1,23 +1,33 @@
 import logo from './logo.svg';
 import './App.css';
-
+import Product from "./component/redux/Product"
+import ProductForm from './component/redux/ProductForm';
+import Login from './component/redux/Login';
+import { Route,Routes } from 'react-router-dom';
+import PrivateRoute from './component/redux/PrivateRoute';
+import Navbar from './component/redux/Navbar';
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+
+
+<Navbar/>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route
+          path="/products"
+          element={
+            <PrivateRoute>
+               <Product/>
+            </PrivateRoute>
+          }
+        />
+        <Route path="*" element={<Login />} />
+      </Routes>
+    
+
+     
+      {/* <ProductForm/> */}
     </div>
   );
 }
